@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Love Website for Madam Malkay Husna ❤️</title>
+
+<style>
+/* Body & typography */
+body {
+    margin:0;
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(circle at bottom, #0b0c1a, #1a1033);
+    color:white;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* Heading */
+h1 {
+    margin-top:50px;
+    font-size:6vw;
+    text-shadow: 2px 2px 12px #ff4e78;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Message box */
+#message {
+    width:85%;
+    max-width:700px;
+    margin:20px auto;
+    font-size:4vw;
+    background: rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:15px;
+    line-height:1.6;
+    opacity:0;
+    animation: fadeText 1.5s forwards;
+    transition: opacity 0.5s;
+}
+
+/* Countdown */
+#countdown {
+    margin-top:20px;
+    font-size:3vw;
+}
+
+/* Buttons */
+button {
+    margin:15px 5px;
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#ff4e78;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#ffd1dc;
+}
+
+/* Message history */
+#history {
+    margin-top:30px;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+    font-size:3vw;
+}
+
+/* Hearts */
+.heart {
+    position:fixed;
+    z-index:9999;
+    pointer-events:none;
+    animation-name:fall;
+    animation-timing-function:linear;
+    animation-iteration-count:1;
+}
+
+/* Stars */
+.star {
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+@keyframes fadeText {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes fall {
+    0% {transform:translateY(0) rotate(0deg);opacity:1;}
+    100% {transform:translateY(-120vh) rotate(360deg);opacity:0;}
+}
+
+/* Responsive adjustments */
+@media (max-width:768px){
+    h1 {font-size:8vw;}
+    #message {font-size:5vw;}
+    #countdown {font-size:4vw;}
+    #history {font-size:4vw;}
+    button {font-size:4vw; padding:10px 20px;}
+}
+@media (max-width:480px){
+    h1 {font-size:10vw;}
+    #message {font-size:6vw; padding:15px;}
+    #countdown {font-size:5vw;}
+    #history {font-size:5vw;}
+    button {font-size:5vw; padding:8px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 For Madam Malkay Husna 💖</h1>
+
+<div id="message">
+Madam, your special message will appear here at 1:43 ❤️
+</div>
+
+<div id="countdown"></div>
+
+<button onclick="askNotification()">Allow Notifications 🔔</button>
+<button onclick="generate()">Generate Extra Love Message 💌</button>
+
+<div id="history"></div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+// Messages
+const messages=[
+"Madam Malkay Husna, meri har dua mein aap shamil hoti hain. Aap meri zindagi ka sab se khoobsurat hissa hain.",
+"Malkay Husna, jab bhi main aap ke bare mein sochta hoon to dil mein sukoon aa jata hai.",
+"Madam, duniya mein bohot log milte hain lekin kuch log dil mein ghar bana lete hain… aur aap unhi mein se ek hain.",
+"Malkay Husna, agar meri zindagi ki sab se khoobsurat wajah poochi jaye to main sirf ek naam loonga… aapka."
+];
+let history=[];
+
+// Show daily message
+function showMessage(){
+    let day=new Date().getDate();
+    let index=day%messages.length;
+    let msg=messages[index];
+    let messageDiv=document.getElementById("message");
+    messageDiv.style.opacity=0;
+    messageDiv.innerText=msg;
+    setTimeout(()=>{messageDiv.style.opacity=1;},50);
+    history.push(msg);
+    updateHistory();
+    sendNotification(msg);
+}
+
+// Generate extra message
+function generate(){
+    let extra=[
+        "Madam, agar mohabbat ek kahani hai to meri kahani ka sab se khoobsurat chapter aap hain.",
+        "Malkay Husna, aap ki muskurahat kisi bhi udaas din ko roshan kar sakti hai.",
+        "Madam, aap meri zindagi mein ek khoobsurat dua ki tarah aayi hain.",
+        "Malkay Husna, kabhi kabhi lagta hai meri har khushi ka raasta aap tak ja kar rukta hai."
+    ];
+    let msg=extra[Math.floor(Math.random()*extra.length)];
+    let messageDiv=document.getElementById("message");
+    messageDiv.style.opacity=0;
+    messageDiv.innerText=msg;
+    setTimeout(()=>{messageDiv.style.opacity=1;},50);
+    history.push(msg);
+    updateHistory();
+    sendNotification(msg);
+}
+
+// Update history
+function updateHistory(){
+    let html="<h3>Previous Messages ❤️</h3>";
+    history.forEach(m=>{ html+="<p>"+m+"</p>"; });
+    document.getElementById("history").innerHTML=html;
+}
+
+// Notifications
+function askNotification(){ Notification.requestPermission(); }
+function sendNotification(text){
+    if(Notification.permission==="granted"){
+        new Notification("Message for Madam Malkay Husna ❤️",{body:text,icon:"https://cdn-icons-png.flaticon.com/512/833/833472.png"});
+    }
+}
+
+// Daily message timer
+function checkTime(){
+    let now=new Date();
+    let h=now.getHours();
+    let m=now.getMinutes();
+    if((h==1 && m==43)||(h==13 && m==43)){ showMessage(); }
+}
+setInterval(checkTime,60000);
+
+// Countdown timer
+function countdown(){
+    let now=new Date();
+    let target=new Date();
+    target.setHours(13,43,0);
+    if(now>target){ target.setDate(target.getDate()+1); }
+    let diff=target-now;
+    let h=Math.floor(diff/1000/60/60);
+    let m=Math.floor(diff/1000/60)%60;
+    document.getElementById("countdown").innerText="Next message for Madam in: "+h+"h "+m+"m";
+}
+setInterval(countdown,1000);
+
+// Full-page exploding hearts
+function createHeartsExplosion(){
+    for(let i=0;i<15;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top=Math.random()*100+"vh";
+        heart.style.fontSize=(15+Math.random()*30)+"px";
+        heart.style.opacity=Math.random();
+        heart.style.transform="rotate("+Math.floor(Math.random()*360)+"deg)";
+        let duration=(3+Math.random()*3)+"s";
+        heart.style.animationDuration=duration;
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    }
+}
+setInterval(createHeartsExplosion,200);
+
+// Galaxy stars
+for(let i=0;i<100;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.width=(1+Math.random()*2)+"px";
+    star.style.height=(1+Math.random()*2)+"px";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
